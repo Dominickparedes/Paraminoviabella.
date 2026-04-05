@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi novia bella</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        @keyframes bordeRGB {
+            0% { border-color: #ff0000; box-shadow: 0 0 15px #ff0000; }
+            20% { border-color: #ff00ff; box-shadow: 0 0 15px #ff00ff; }
+            40% { border-color: #0000ff; box-shadow: 0 0 15px #0000ff; }
+            60% { border-color: #00ffff; box-shadow: 0 0 15px #00ffff; }
+            80% { border-color: #ffff00; box-shadow: 0 0 15px #ffff00; }
+            100% { border-color: #ff0000; box-shadow: 0 0 15px #ff0000; }
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%);
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        #pantalla-inicio {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 85%;
+            max-width: 400px;
+            z-index: 10;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 25px;
+            height: 60px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border-radius: 50px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            touch-action: none;
+        }
+
+        #btn-si { background: #d81b60; color: white; }
+        #btn-no { background: #999; color: white; position: relative; }
+
+        #pantalla-final {
+            display: none;
+            position: absolute;
+            top: 0; left: 0; width: 100%; min-height: 100vh;
+            background: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%);
+            z-index: 100;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .titulo-top {
+            font-size: 2.2rem;
+            color: #d81b60;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(255,255,255,0.5);
+        }
+
+        .foto-ella {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 5px solid;
+            object-fit: cover;
+            margin-bottom: 25px;
+            animation: bordeRGB 3s infinite linear;
+        }
+
+        .mensaje-carta {
+            background: rgba(255, 255, 255, 0.8);
+            color: #333;
+            padding: 25px;
+            border-radius: 20px;
+            border: 4px solid;
+            animation: bordeRGB 5s infinite linear;
+            line-height: 1.6;
+            font-size: 1.1rem;
+            max-width: 450px;
+            backdrop-filter: blur(5px);
+            margin-bottom: 30px;
+        }
+
+        /* Cuadro de Respuesta */
+        .respuesta-container {
+            width: 100%;
+            max-width: 450px;
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            border: 3px solid;
+            animation: bordeRGB 4s infinite linear;
+            margin-bottom: 40px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 80px;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            margin-bottom: 15px;
+            font-family: inherit;
+            resize: none;
+        }
+
+        #btn-enviar {
+            background: #25d366; /* Color WhatsApp */
+            color: white;
+            width: 100%;
+        }
+
+        .flotante {
+            position: fixed;
+            bottom: -50px;
+            font-weight: bold;
+            pointer-events: none;
+            animation: subir 4s linear forwards;
+            z-index: 99;
+        }
+
+        @keyframes subir {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-110vh); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="pantalla-inicio">
+        <h1>¡Hola mi niña bella! ❤️</h1>
+        <p>Hoy cumplimos un mes... ¿Te gustaría ver lo que preparé para ti?</p>
+        <div class="btn-container">
+            <button id="btn-si" class="btn" onclick="mostrarTodo()">¡SÍ! 😍</button>
+            <button id="btn-no" class="btn">No... 😢</button>
+        </div>
+    </div>
+
+    <div id="pantalla-final">
+        <h1 class="titulo-top">Mi niña bella</h1>
+        
+        <div class="mensaje-carta">
+            <p>
+                Mi niña bella, hice esta página solamente para decirte que te quiero muchísimo. 
+                Quiero que sepas que mis sentimientos por ti son de verdad y que te voy a seguir 
+                queriendo por mucho tiempo más, porque para mí eres la Niña mas especial que he 
+                conocido y no te cambio por nada del mundo. 
+                <br><br>
+                Aquí siempre vas a tener a tu <b>Dominick❤️</b> para cuidarte y apoyarte en todo lo que 
+                necesites, mi amor. <b>Te Quiero un montón.</b>
+            </p>
+        </div>
+
+        <div class="respuesta-container">
+            <p style="color: #d81b60; font-weight: bold; margin-bottom: 10px;">¿Quieres decirme algo? ❤️</p>
+            <textarea id="texto-respuesta" placeholder="Escribe aquí tu mensaje para Dominick..."></textarea>
+            <button id="btn-enviar" class="btn" onclick="enviarWhatsApp()">Enviar a mi novio 📲</button>
+        </div>
+    </div>
+
+    <script>
+        const btnNo = document.getElementById('btn-no');
+        const inicio = document.getElementById('pantalla-inicio');
+        const final = document.getElementById('pantalla-final');
+        const palabras = ["Te amo", "Mi vida", "Te quiero", "Dominick❤️", "Mi niña", "Te extraño", "my love", "❤️", "🥰", "✨"];
+
+        function moverBoton() {
+            btnNo.style.position = 'fixed';
+            const x = Math.random() * (window.innerWidth - btnNo.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btnNo.offsetHeight);
+            btnNo.style.left = x + 'px';
+            btnNo.style.top = y + 'px';
+        }
+
+        btnNo.addEventListener('mouseenter', moverBoton);
+        btnNo.addEventListener('touchstart', (e) => { e.preventDefault(); moverBoton(); });
+
+        function mostrarTodo() {
+            inicio.style.display = 'none';
+            final.style.display = 'flex';
+            setInterval(crearElementoFlotante, 300);
+        }
+
+        function crearElementoFlotante() {
+            const el = document.createElement('div');
+            el.className = 'flotante';
+            el.innerHTML = palabras[Math.floor(Math.random() * palabras.length)];
+            el.style.left = Math.random() * 100 + "vw";
+            el.style.fontSize = (Math.random() * 20 + 18) + "px";
+            const colores = ["#ff0000", "#00ff00", "#0000ff", "#ffff00", "#ff00ff", "#00ffff"];
+            el.style.color = colores[Math.floor(Math.random() * colores.length)];
+            final.appendChild(el);
+            setTimeout(() => el.remove(), 4000);
+        }
+
+        function enviarWhatsApp() {
+            const mensajeUser = document.getElementById('texto-respuesta').value;
+            const numero = "584165647134"; 
+            const url = `https://wa.me/${numero}?text=${encodeURIComponent("Hola Dominick ❤️, " + mensajeUser)}`;
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
